@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "dataset": {
+    "name": "embodied_dataset",
+    "version": "1.0.0",
+    "group_by": "parent"
+  },
+  "discovery": {
+    "extensions": {
+      "image": [".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"],
+      "video": [".mp4", ".avi", ".mov", ".mkv", ".webm"],
+      "audio": [".wav", ".flac"],
+      "pointcloud": [".pcd", ".ply", ".xyz"],
+      "text": [".txt", ".md"],
+      "sensor": [".sensor.json", ".sensor.csv", ".sensor.npy", ".sensor.npz"],
+      "trajectory": [".traj.json", ".trajectory.json", ".csv", ".npy"]
+    }
+  },
+  "pipeline": {
+    "stages": [],
+    "retry_count": 1,
+    "on_error": "quarantine",
+    "max_quality_failure_rate": 0.35,
+    "confirm_timeout_sec": 30
+  },
+  "operators": {
+    "clean": {
+      "image": "image_v1",
+      "video": "video_probe_v1",
+      "audio": "audio_pcm_v1",
+      "pointcloud": "pointcloud_array_v1",
+      "text": "text_utf8_v1",
+      "sensor": "sensor_array_v1",
+      "trajectory": "trajectory_array_v1"
+    },
+    "quality": {
+      "image": "image_quality_v1",
+      "video": "video_quality_v1",
+      "audio": "audio_quality_v1",
+      "pointcloud": "pointcloud_quality_v1",
+      "text": "text_quality_v1",
+      "sensor": "sensor_quality_v1",
+      "trajectory": "trajectory_quality_v1"
+    },
+    "postprocess": {
+      "trajectory": "trajectory_postprocess_v1"
+    },
+    "annotate": {
+      "image": "rule_v1",
+      "video": "rule_v1",
+      "audio": "rule_v1",
+      "pointcloud": "rule_v1",
+      "text": "rule_v1",
+      "sensor": "rule_v1",
+      "trajectory": "rule_v1"
+    }
+  },
+  "annotation": {
+    "command_timeout_sec": 60,
+    "commands": {
+      "image": [],
+      "video": [],
+      "audio": [],
+      "pointcloud": [],
+      "text": [],
+      "sensor": [],
+      "trajectory": []
+    }
+  },
+  "parameters": {
+    "image": {
+      "min_width": 32,
+      "min_height": 32,
+      "max_width": 16384,
+      "max_height": 16384,
+      "min_sharpness": 8.0,
+      "min_contrast": 5.0,
+      "max_dark_ratio": 0.98,
+      "duplicate_hamming_distance": 0
+    },
+    "video": {
+      "min_duration_sec": 0.1,
+      "min_width": 32,
+      "min_height": 32
+    },
+    "audio": {
+      "target_sample_rate": 16000,
+      "min_duration_sec": 0.1,
+      "max_clipping_ratio": 0.01,
+      "max_silence_ratio": 0.95,
+      "silence_threshold": 0.01
+    },
+    "pointcloud": {
+      "min_points": 10,
+      "min_finite_ratio": 0.99,
+      "min_extent_m": 0.0001,
+      "max_extent_m": 1000.0
+    },
+    "text": {
+      "min_chars": 2,
+      "max_chars": 1000000,
+      "min_unique_token_ratio": 0.03,
+      "max_replacement_char_ratio": 0.01
+    },
+    "sensor": {
+      "min_samples": 2,
+      "max_nonfinite_ratio": 0.01,
+      "max_duplicate_timestamp_ratio": 0.0,
+      "max_interval_jitter_ms": 50.0
+    },
+    "trajectory": {
+      "min_points": 2,
+      "max_step_m": 10.0,
+      "min_duration_sec": 0.001
+    }
+  },
+  "alignment": {
+    "target_hz": 10.0,
+    "max_time_delta_ms": 50.0,
+    "max_hold_ms": 200.0,
+    "required_modalities": []
+  },
+  "postprocessing": {
+    "trajectory": {
+      "action_indices": [],
+      "channel_names": [],
+      "action_mode": "generic",
+      "continuous_indices": [],
+      "discrete_indices": [],
+      "step_limits": null,
+      "first_derivative_limits": null,
+      "second_derivative_limits": null,
+      "third_derivative_limits": null,
+      "warning_ratio": 0.8,
+      "critical_ratio": 1.5,
+      "min_consecutive_samples": 2,
+      "reject_level": 2,
+      "minimum_event_level": 2,
+      "padding_before_ms": 200.0,
+      "padding_after_ms": 200.0,
+      "min_valid_duration_sec": 0.5,
+      "smoothing_alpha": 0.3,
+      "max_smoothing_deviation": null
+    }
+  },
+  "export": {
+    "format": "jsonl",
+    "schema_version": "1.0",
+    "copy_assets": true
+  }
+}

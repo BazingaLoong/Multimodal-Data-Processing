@@ -1,0 +1,40 @@
+{
+  "schema_version": "p3-config-v1",
+  "input_root": "raw",
+  "output_root": "runs/p3-clean",
+  "mode": "clean",
+  "on_error": "quarantine",
+  "retry_count": 1,
+  "workers": 4,
+  "batch": {
+    "max_asset_failure_rate": 0.2,
+    "max_episode_failure_rate": 0.15,
+    "pause_on_review_ratio": 0.1
+  },
+  "episode_profiles": {
+    "default": {
+      "required": ["image", "text", "sensor_series"],
+      "optional": ["audio"]
+    }
+  },
+  "sensor_series": {
+    "profiles": {
+      "joint_v1": {
+        "required_columns": ["timestamp_ns", "joint_position"],
+        "optional_columns": ["joint_velocity", "joint_effort"],
+        "units": {
+          "timestamp_ns": "ns",
+          "joint_position": "rad",
+          "joint_velocity": "rad/s",
+          "joint_effort": "Nm"
+        },
+        "expected_rate_hz": 50,
+        "physical_limits": {
+          "joint_position": [-3.2, 3.2],
+          "joint_velocity": [-5.0, 5.0],
+          "joint_effort": [-100.0, 100.0]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embodied-pipeline-agent"
+version = "0.1.0"
+description = "Local, configurable embodied multimodal data pipeline agent"
+requires-python = ">=3.10"
+dependencies = [
+  "Pillow>=10",
+  "numpy>=1.24",
+  "pyarrow>=15,<20",
+  # 官方 MCAP Reader 负责解析 rosbag2 的分块、压缩和索引结构。
+  "mcap>=1.2,<2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+embodied-agent = "embodied_pipeline.agent_cli:main"
+embodied-pipeline = "embodied_pipeline.cli:main"
+embodied-clean = "embodied_clean.cli:main"
+# 独立入口避免改变既有 embodied-pipeline 参数协议。
+mcap-validator = "embodied_pipeline.mcap_validation:main"
+
+[tool.setuptools.packages.find]
+include = ["embodied_pipeline*", "embodied_clean*"]
+
+[tool.setuptools.package-data]
+embodied_pipeline = ["defaults.json"]
+embodied_clean = ["defaults.json"]

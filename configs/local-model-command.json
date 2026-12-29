@@ -1,0 +1,18 @@
+{
+  "operators": {
+    "annotate": {
+      "image": "command_v1",
+      "video": "rule_v1",
+      "pointcloud": "rule_v1",
+      "text": "command_v1",
+      "trajectory": "rule_v1"
+    }
+  },
+  "annotation": {
+    "command_timeout_sec": 120,
+    "commands": {
+      "image": ["python3", "examples/local_annotator.py"],
+      "text": ["python3", "examples/local_annotator.py"]
+    }
+  }
+}

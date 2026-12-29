@@ -1,0 +1,79 @@
+{
+  "schema_version": "p3-config-v1",
+  "input_root": null,
+  "output_root": null,
+  "mode": "clean",
+  "on_error": "quarantine",
+  "retry_count": 1,
+  "workers": 4,
+  "batch": {
+    "max_asset_failure_rate": 0.20,
+    "max_episode_failure_rate": 0.15,
+    "pause_on_review_ratio": 0.10
+  },
+  "episode_profiles": {
+    "default": {
+      "required": ["image", "text", "sensor_series"],
+      "optional": ["audio"]
+    }
+  },
+  "image": {
+    "allowed_mimes": ["image/png", "image/jpeg", "image/bmp", "image/tiff", "image/webp"],
+    "max_pixels": 100000000,
+    "dhash_size": 8,
+    "near_duplicate_distance": 2,
+    "copy_valid_source": true
+  },
+  "audio": {
+    "allowed_mimes": ["audio/wav", "audio/flac", "audio/mp4", "video/mp4", "video/x-matroska"],
+    "max_duration_sec": 3600,
+    "copy_valid_source": true
+  },
+  "text": {
+    "encodings": ["utf-8-sig", "utf-8", "gb18030"],
+    "max_chars": 1000000,
+    "remove_control_chars": true,
+    "normalize_line_endings": false,
+    "collapse_whitespace": false,
+    "near_duplicate_threshold": 0.90,
+    "text_near_duplicate_action": "warning"
+  },
+  "sensor_series": {
+    "formats": ["csv", "jsonl", "parquet", "npy"],
+    "max_rows": 5000000,
+    "max_gap_factor": 2.0,
+    "drop_identical_duplicate_rows": true,
+    "set_optional_nonfinite_to_null": true,
+    "silent_interpolation": false,
+    "profiles": {
+      "joint_v1": {
+        "required_columns": ["timestamp_ns", "joint_position"],
+        "optional_columns": ["joint_velocity", "joint_effort"],
+        "units": {
+          "timestamp_ns": "ns",
+          "joint_position": "rad",
+          "joint_velocity": "rad/s",
+          "joint_effort": "Nm"
+        },
+        "expected_rate_hz": 50,
+        "physical_limits": {
+          "joint_position": [-3.2, 3.2],
+          "joint_velocity": [-5.0, 5.0],
+          "joint_effort": [-100.0, 100.0]
+        }
+      }
+    }
+  },
+  "deduplication": {
+    "exact": true,
+    "image_near": true,
+    "text_near": true,
+    "audio_fingerprint": false,
+    "delete_duplicate_raw_asset": false
+  },
+  "report": {
+    "json": true,
+    "markdown": true,
+    "include_per_asset_events": true
+  }
+}

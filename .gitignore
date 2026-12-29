@@ -1,0 +1,37 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Packaging and build outputs
+build/
+dist/
+*.egg-info/
+
+# Local environments and editor files
+.venv/
+venv/
+env/
+.env
+.env.*
+.idea/
+.vscode/
+
+# Local run outputs and temporary files
+work/
+outputs/
+tmp/
+*.tmp
+*.log
+
+# Large robotics/data artifacts should be referenced externally, not committed.
+*.mcap
+*.bag
+*.db3
+*.parquet
+*.mp4
+*.avi
+*.mov
+*.zip
